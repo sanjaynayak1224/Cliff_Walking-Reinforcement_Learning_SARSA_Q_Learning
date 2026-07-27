@@ -6,15 +6,15 @@
 [![Matplotlib](https://img.shields.io/badge/Matplotlib-3.7%2B-11557c?logo=python&logoColor=white)](https://matplotlib.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-An end-to-end reinforcement learning comparative analysis implementing **SARSA (On-Policy TD Control)** and **Q-Learning (Off-Policy TD Control)** from scratch in Python using OpenAI Gymnasium's `CliffWalking-v1` environment.
+An end-to-end reinforcement learning project where **I implemented SARSA (On-Policy TD Control)** and **Q-Learning (Off-Policy TD Control)** from scratch in Python using OpenAI Gymnasium's `CliffWalking-v1` environment.
 
-This project investigates the classic Sutton & Barto trade-off between **online learning safety** and **optimal greedy performance** under $\epsilon$-greedy exploration ($\epsilon=0.1$).
+In this project, **I explored** the classic Sutton & Barto trade-off between **online learning safety** and **optimal greedy performance** under $\epsilon$-greedy exploration ($\epsilon=0.1$).
 
 ---
 
 ## 📌 Environment & Problem Formulation
 
-The **Cliff Walking** environment is a 4×12 grid world where an agent starts at state 36 `[3, 0]` (bottom-left) and aims to reach the goal state 47 `[3, 11]` (bottom-right).
+The **Cliff Walking** environment is a 4×12 grid world where the agent starts at state 36 `[3, 0]` (bottom-left) and aims to reach the goal state 47 `[3, 11]` (bottom-right).
 
 <p align="center">
   <img src="plots/Learned_Paths_Policy_Map.png" alt="Learned Policy Paths" width="90%"/>
@@ -42,7 +42,7 @@ The **Cliff Walking** environment is a 4×12 grid world where an agent starts at
 
 ## 📊 Training Convergence & Experimental Results
 
-Both algorithms were trained over **500 episodes** with identical hyperparameters:
+**I trained both algorithms over 500 episodes** using identical hyperparameters:
 * **Discount Factor ($\gamma$)**: `0.99`
 * **Learning Rate ($\alpha$)**: `0.5`
 * **Exploration Rate ($\epsilon$)**: `0.1`
@@ -67,11 +67,11 @@ Both algorithms were trained over **500 episodes** with identical hyperparameter
 
 ---
 
-## 💡 Core Insights & Takeaways
+## 💡 Core Insights & Key Takeaways
 
-1. **Why SARSA Learns the Safe Path**: Because SARSA factors in the next *actual* action taken by the $\epsilon$-greedy policy ($A'$), it learns that standing on row 2 carries a risk of taking a random `DOWN` step into the cliff (-100). Thus, it backs away and travels via row 0/1.
+1. **Why SARSA Learns the Safe Path**: In my experiments, I observed that because SARSA factors in the next *actual* action taken by the $\epsilon$-greedy policy ($A'$), it learns that standing on row 2 carries a risk of taking a random `DOWN` step into the cliff (-100). Thus, it backs away and travels via row 0/1.
 2. **Why Q-Learning Learns the Optimal Path**: Q-Learning assumes greedy target selection ($\max_a Q(S', a)$) regardless of exploratory noise. It learns that walking row 2 yields the shortest path (13 steps), accepting that random exploration will occasionally knock it into the cliff during training.
-3. **Real-World Application**: In real-world robotics, autonomous driving, or medical ML where mistakes carry high operational cost or physical hazard, SARSA (or Safe RL) is preferred over pure off-policy optimal Q-Learning.
+3. **My Real-World Engineering Takeaway**: In real-world robotics, autonomous driving, or medical ML where mistakes carry high operational cost or physical hazard, SARSA (or Safe RL) is preferred over pure off-policy optimal Q-Learning.
 
 ---
 
