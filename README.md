@@ -75,9 +75,31 @@ Both algorithms were trained over **500 episodes** with identical hyperparameter
 
 ---
 
+## 📁 Project Structure
+
+```text
+Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning/
+├── Cliff_Walking_SARSA_QLearning.ipynb   # Main Jupyter Notebook (code, plots & live animation)
+├── README.md                              # Comprehensive project documentation
+├── requirements.txt                       # Environment dependencies
+└── plots/                                 # High-resolution generated comparative plots
+    ├── Learned_Paths_Policy_Map.png
+    ├── Reward_Convergence_Comparison.png
+    ├── Episode_Length_Convergence.png
+    └── Q_Value_Heatmaps.png
+```
+
+---
+
 ## 🛠️ How to Run Locally
 
-### 1. Spin Up a Virtual Environment
+### 1. Clone the Repository
+```bash
+git clone https://github.com/sanjaynayak1224/Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning.git
+cd Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning
+```
+
+### 2. Spin Up a Virtual Environment
 ```bash
 python -m venv .venv
 # PowerShell (Windows)
@@ -86,17 +108,23 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2. Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the Notebook & View Visual Plots & Live Animation
+### 4. Run the Notebook & View Visual Plots & Live Animation
 Open `Cliff_Walking_SARSA_QLearning.ipynb` in VS Code or JupyterLab, select `.venv` as your Python interpreter, and execute all cells. 
 
 > 💡 **Visual Outputs & Execution Design**:
 > - ⚡ **Fast Headless Training**: Training over 500 episodes (Cell 10 & Cell 13) runs in fast headless simulation mode without any visual window delays.
-> - **Comparative Plots (Cells 16–19)**: Automatically generates and displays all 4 comparative visual plots (Reward Convergence, Episode Length Convergence, Learned Policy Grid Map, and Q-Value Heatmaps).
+> - 📊 **Comparative Plots (Cells 16–19)**: Automatically generates and displays all 4 comparative visual plots (Reward Convergence, Episode Length Convergence, Learned Policy Grid Map, and Q-Value Heatmaps).
 > - 🧪 **Final Testing Evaluation Rendering**:
 >   - **Individual Desktop GUI Windows (Cell 11 & Cell 14)**: Opens Pygame windows evaluating the final learned greedy policy step-by-step.
 >   - **Live Dual Side-by-Side Animation (Cell 22)**: Animates both final learned policies (**SARSA** on left vs **Q-Learning** on right) concurrently side-by-side **right inside your notebook cell output** in VS Code!
+
+---
+
+## 📜 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
