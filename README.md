@@ -21,31 +21,33 @@ The **Cliff Walking** environment is a 4×12 grid world where the agent starts a
 </p>
 
 ### Key Grid Rules & Reward Structure
-* **State Space**: 48 discrete states (`0` to `47`) across a 4×12 matrix.
-* **Action Space**: 4 discrete actions — `0: UP`, `1: RIGHT`, `2: DOWN`, `3: LEFT`.
-* **Step Penalty**: `-1` reward for every standard movement to encourage finding the shortest path.
-* **The Cliff**: States `37` through `46` along the bottom row. Stepping onto the cliff incurs a severe penalty of `-100` and immediately resets the agent back to the starting state `36`.
+
+- **State Space**: 48 discrete states (`0` to `47`) across a 4×12 matrix.
+- **Action Space**: 4 discrete actions — `0: UP`, `1: RIGHT`, `2: DOWN`, `3: LEFT`.
+- **Step Penalty**: `-1` reward for every standard movement to encourage finding the shortest path.
+- **The Cliff**: States `37` through `46` along the bottom row. Stepping onto the cliff incurs a severe penalty of `-100` and immediately resets the agent back to the starting state `36`.
 
 ---
 
 ## 🧠 Algorithmic Trade-offs: SARSA vs. Q-Learning
 
-| Parameter / Feature | SARSA (On-Policy) | Q-Learning (Off-Policy) |
-| :--- | :--- | :--- |
-| **Update Rule** | $Q(S, A) \leftarrow Q(S, A) + \alpha [R + \gamma Q(S', A') - Q(S, A)]$ | $Q(S, A) \leftarrow Q(S, A) + \alpha [R + \gamma \max_a Q(S', a) - Q(S, A)]$ |
-| **Policy Type** | On-Policy (evaluates & improves current $\epsilon$-greedy policy) | Off-Policy (evaluates greedy policy while following $\epsilon$-greedy) |
-| **Learned Route** | **Safe Path** (takes long route around the top edge) | **Optimal Path** (walks directly along the cliff edge) |
-| **Training Reward** | **Higher** (fewer cliff falls during exploration) | **Lower** (frequent cliff falls due to $\epsilon=0.1$ random steps near edge) |
-| **Greedy Eval Result** | **-17 Reward** (17 steps, zero risk of falling) | **-13 Reward** (13 steps, mathematical shortest path) |
+| Parameter / Feature    | SARSA (On-Policy)                                                      | Q-Learning (Off-Policy)                                                       |
+| :--------------------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
+| **Update Rule**        | $Q(S, A) \leftarrow Q(S, A) + \alpha [R + \gamma Q(S', A') - Q(S, A)]$ | $Q(S, A) \leftarrow Q(S, A) + \alpha [R + \gamma \max_a Q(S', a) - Q(S, A)]$  |
+| **Policy Type**        | On-Policy (evaluates & improves current $\epsilon$-greedy policy)      | Off-Policy (evaluates greedy policy while following $\epsilon$-greedy)        |
+| **Learned Route**      | **Safe Path** (takes long route around the top edge)                   | **Optimal Path** (walks directly along the cliff edge)                        |
+| **Training Reward**    | **Higher** (fewer cliff falls during exploration)                      | **Lower** (frequent cliff falls due to $\epsilon=0.1$ random steps near edge) |
+| **Greedy Eval Result** | **-17 Reward** (17 steps, zero risk of falling)                        | **-13 Reward** (13 steps, mathematical shortest path)                         |
 
 ---
 
 ## 📊 Training Convergence & Experimental Results
 
 **I trained both algorithms over 500 episodes** using identical hyperparameters:
-* **Discount Factor ($\gamma$)**: `0.99`
-* **Learning Rate ($\alpha$)**: `0.5`
-* **Exploration Rate ($\epsilon$)**: `0.1`
+
+- **Discount Factor ($\gamma$)**: `0.99`
+- **Learning Rate ($\alpha$)**: `0.5`
+- **Exploration Rate ($\epsilon$)**: `0.1`
 
 ### Reward Convergence (25-Episode Moving Average)
 
@@ -69,7 +71,7 @@ The **Cliff Walking** environment is a 4×12 grid world where the agent starts a
 
 ## 💡 Core Insights & Key Takeaways
 
-1. **Why SARSA Learns the Safe Path**: In my experiments, I observed that because SARSA factors in the next *actual* action taken by the $\epsilon$-greedy policy ($A'$), it learns that standing on row 2 carries a risk of taking a random `DOWN` step into the cliff (-100). Thus, it backs away and travels via row 0/1.
+1. **Why SARSA Learns the Safe Path**: In my experiments, I observed that because SARSA factors in the next _actual_ action taken by the $\epsilon$-greedy policy ($A'$), it learns that standing on row 2 carries a risk of taking a random `DOWN` step into the cliff (-100). Thus, it backs away and travels via row 0/1.
 2. **Why Q-Learning Learns the Optimal Path**: Q-Learning assumes greedy target selection ($\max_a Q(S', a)$) regardless of exploratory noise. It learns that walking row 2 yields the shortest path (13 steps), accepting that random exploration will occasionally knock it into the cliff during training.
 3. **My Real-World Engineering Takeaway**: In real-world robotics, autonomous driving, or medical ML where mistakes carry high operational cost or physical hazard, SARSA (or Safe RL) is preferred over pure off-policy optimal Q-Learning.
 
@@ -94,12 +96,14 @@ Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning/
 ## 🛠️ How to Run Locally
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/sanjaynayak1224/Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning.git
 cd Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning
 ```
 
 ### 2. Spin Up a Virtual Environment
+
 ```bash
 python -m venv .venv
 # PowerShell (Windows)
@@ -109,14 +113,17 @@ source .venv/bin/activate
 ```
 
 ### 3. Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### 4. Run the Notebook & View Visual Plots & Live Animation
-Open `Cliff_Walking_SARSA_QLearning.ipynb` in VS Code or JupyterLab, select `.venv` as your Python interpreter, and execute all cells. 
+
+Open `Cliff_Walking_SARSA_QLearning.ipynb` in VS Code or JupyterLab, select `.venv` as your Python interpreter, and execute all cells.
 
 > 💡 **Visual Outputs & Execution Design**:
+>
 > - ⚡ **Fast Headless Training**: Training over 500 episodes (Cell 10 & Cell 13) runs in fast headless simulation mode without any visual window delays.
 > - 📊 **Comparative Plots (Cells 16–19)**: Automatically generates and displays all 4 comparative visual plots (Reward Convergence, Episode Length Convergence, Learned Policy Grid Map, and Q-Value Heatmaps).
 > - 🧪 **Final Testing Evaluation Rendering**:
