@@ -91,8 +91,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Run the Notebook & View Live Rendering
+### 3. Run the Notebook & View Visual Plots & Live Animation
 Open `Cliff_Walking_SARSA_QLearning.ipynb` in VS Code or JupyterLab, select `.venv` as your Python interpreter, and execute all cells. 
 
-> 💡 **Visual Rendering**:
-> - **Live Dual Side-by-Side Animation (Cell 16)**: Animates both **SARSA** (Safe Top Route on left) and **Q-Learning** (Cliff Edge Route on right) simultaneously side-by-side **right inside your notebook cell output** in VS Code!
+> 💡 **Visual Outputs**:
+> - **Comparative Plots (Cells 16–19)**: Automatically generates and displays all 4 comparative visual plots (Reward Convergence, Episode Length Convergence, Learned Policy Grid Map, and Q-Value Heatmaps).
+> - **Live Dual Side-by-Side Animation (Cell 22)**: Animates both **SARSA** (Safe Top Route on left) and **Q-Learning** (Cliff Edge Route on right) simultaneously side-by-side **right inside your notebook cell output** in VS Code!
