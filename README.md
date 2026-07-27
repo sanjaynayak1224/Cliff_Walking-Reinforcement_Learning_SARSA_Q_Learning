@@ -1,2 +1,98 @@
-# Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning
-d
+# 🧗 Cliff Walking: SARSA vs. Q-Learning Reinforcement Learning
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Gymnasium](https://img.shields.io/badge/Gymnasium-0.29%2B-00E5FF?logo=openai&logoColor=white)](https://gymnasium.farama.org/)
+[![NumPy](https://img.shields.io/badge/NumPy-1.24%2B-4DABCF?logo=numpy&logoColor=white)](https://numpy.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-3.7%2B-11557c?logo=python&logoColor=white)](https://matplotlib.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+
+An end-to-end reinforcement learning comparative analysis implementing **SARSA (On-Policy TD Control)** and **Q-Learning (Off-Policy TD Control)** from scratch in Python using OpenAI Gymnasium's `CliffWalking-v1` environment.
+
+This project investigates the classic Sutton & Barto trade-off between **online learning safety** and **optimal greedy performance** under $\epsilon$-greedy exploration ($\epsilon=0.1$).
+
+---
+
+## 📌 Environment & Problem Formulation
+
+The **Cliff Walking** environment is a 4×12 grid world where an agent starts at state 36 `[3, 0]` (bottom-left) and aims to reach the goal state 47 `[3, 11]` (bottom-right).
+
+<p align="center">
+  <img src="plots/Learned_Paths_Policy_Map.png" alt="Learned Policy Paths" width="90%"/>
+</p>
+
+### Key Grid Rules & Reward Structure
+* **State Space**: 48 discrete states (`0` to `47`) across a 4×12 matrix.
+* **Action Space**: 4 discrete actions — `0: UP`, `1: RIGHT`, `2: DOWN`, `3: LEFT`.
+* **Step Penalty**: `-1` reward for every standard movement to encourage finding the shortest path.
+* **The Cliff**: States `37` through `46` along the bottom row. Stepping onto the cliff incurs a severe penalty of `-100` and immediately resets the agent back to the starting state `36`.
+
+---
+
+## 🧠 Algorithmic Trade-offs: SARSA vs. Q-Learning
+
+| Parameter / Feature | SARSA (On-Policy) | Q-Learning (Off-Policy) |
+| :--- | :--- | :--- |
+| **Update Rule** | $Q(S, A) \leftarrow Q(S, A) + \alpha [R + \gamma Q(S', A') - Q(S, A)]$ | $Q(S, A) \leftarrow Q(S, A) + \alpha [R + \gamma \max_a Q(S', a) - Q(S, A)]$ |
+| **Policy Type** | On-Policy (evaluates & improves current $\epsilon$-greedy policy) | Off-Policy (evaluates greedy policy while following $\epsilon$-greedy) |
+| **Learned Route** | **Safe Path** (takes long route around the top edge) | **Optimal Path** (walks directly along the cliff edge) |
+| **Training Reward** | **Higher** (fewer cliff falls during exploration) | **Lower** (frequent cliff falls due to $\epsilon=0.1$ random steps near edge) |
+| **Greedy Eval Result** | **-17 Reward** (17 steps, zero risk of falling) | **-13 Reward** (13 steps, mathematical shortest path) |
+
+---
+
+## 📊 Training Convergence & Experimental Results
+
+Both algorithms were trained over **500 episodes** with identical hyperparameters:
+* **Discount Factor ($\gamma$)**: `0.99`
+* **Learning Rate ($\alpha$)**: `0.5`
+* **Exploration Rate ($\epsilon$)**: `0.1`
+
+### Reward Convergence (25-Episode Moving Average)
+
+<p align="center">
+  <img src="plots/Reward_Convergence_Comparison.png" alt="Reward Convergence" width="85%"/>
+</p>
+
+### Step Count Convergence (25-Episode Moving Average)
+
+<p align="center">
+  <img src="plots/Episode_Length_Convergence.png" alt="Episode Length Convergence" width="85%"/>
+</p>
+
+### Maximum Q-Value State Heatmaps
+
+<p align="center">
+  <img src="plots/Q_Value_Heatmaps.png" alt="Q-Value Heatmaps" width="90%"/>
+</p>
+
+---
+
+## 💡 Core Insights & Takeaways
+
+1. **Why SARSA Learns the Safe Path**: Because SARSA factors in the next *actual* action taken by the $\epsilon$-greedy policy ($A'$), it learns that standing on row 2 carries a risk of taking a random `DOWN` step into the cliff (-100). Thus, it backs away and travels via row 0/1.
+2. **Why Q-Learning Learns the Optimal Path**: Q-Learning assumes greedy target selection ($\max_a Q(S', a)$) regardless of exploratory noise. It learns that walking row 2 yields the shortest path (13 steps), accepting that random exploration will occasionally knock it into the cliff during training.
+3. **Real-World Application**: In real-world robotics, autonomous driving, or medical ML where mistakes carry high operational cost or physical hazard, SARSA (or Safe RL) is preferred over pure off-policy optimal Q-Learning.
+
+---
+
+## 🛠️ How to Run Locally
+
+### 1. Spin Up a Virtual Environment
+```bash
+python -m venv .venv
+# PowerShell (Windows)
+.venv\Scripts\Activate.ps1
+# Mac/Linux
+source .venv/bin/activate
+```
+
+### 2. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the Notebook & View Live Rendering
+Open `Cliff_Walking_SARSA_QLearning.ipynb` in VS Code or JupyterLab, select `.venv` as your Python interpreter, and execute all cells. 
+
+> 💡 **Visual Rendering**:
+> - **Live Dual Side-by-Side Animation (Cell 16)**: Animates both **SARSA** (Safe Top Route on left) and **Q-Learning** (Cliff Edge Route on right) simultaneously side-by-side **right inside your notebook cell output** in VS Code!
