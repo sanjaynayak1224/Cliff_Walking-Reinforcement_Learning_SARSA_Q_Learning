@@ -12,6 +12,15 @@ In this project, **I explored** the classic Sutton & Barto trade-off between **o
 
 ---
 
+## 📌 Key Results
+
+* **SARSA**: Learned a safer 17-step policy (Reward: -17) around the top edge to avoid falling off the cliff during exploration.
+* **Q-Learning**: Learned the mathematically optimal 13-step policy (Reward: -13) along the cliff edge.
+* **Training Rewards**: SARSA achieved better online training rewards with fewer cliff falls.
+* **Exploration Impact**: Q-Learning experienced frequent cliff falls (-100 penalty) during training whenever $\epsilon$-greedy exploration triggered near the edge.
+
+---
+
 ## 📌 Environment & Problem Formulation
 
 The **Cliff Walking** environment is a 4×12 grid world where the agent starts at state 36 `[3, 0]` (bottom-left) and aims to reach the goal state 47 `[3, 11]` (bottom-right).
