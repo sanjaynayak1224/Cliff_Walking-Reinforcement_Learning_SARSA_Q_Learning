@@ -26,7 +26,7 @@ In this project, **I explored** the classic Sutton & Barto trade-off between **o
 The **Cliff Walking** environment is a 4×12 grid world where the agent starts at state 36 `[3, 0]` (bottom-left) and aims to reach the goal state 47 `[3, 11]` (bottom-right).
 
 <p align="center">
-  <img src="plots/Learned_Paths_Policy_Map.png" alt="Learned Policy Paths" width="90%"/>
+  <img src="plots/Environment.png" alt="Cliff Walking Environment Layout" width="90%"/>
 </p>
 
 ### Key Grid Rules & Reward Structure
@@ -39,6 +39,10 @@ The **Cliff Walking** environment is a 4×12 grid world where the agent starts a
 ---
 
 ## 🧠 Algorithmic Trade-offs: SARSA vs. Q-Learning
+
+<p align="center">
+  <img src="plots/Learned_Paths_Policy_Map.png" alt="Learned Policy Trajectories" width="90%"/>
+</p>
 
 | Parameter / Feature    | SARSA (On-Policy)                                                      | Q-Learning (Off-Policy)                                                       |
 | :--------------------- | :--------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
@@ -94,6 +98,7 @@ Cliff_Walking-Reinforcement_Learning_SARSA_Q_Learning/
 ├── README.md                              # Comprehensive project documentation
 ├── requirements.txt                       # Environment dependencies
 └── plots/                                 # High-resolution generated comparative plots
+    ├── Environment.png
     ├── Learned_Paths_Policy_Map.png
     ├── Reward_Convergence_Comparison.png
     ├── Episode_Length_Convergence.png
